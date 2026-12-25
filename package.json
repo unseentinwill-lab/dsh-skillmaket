@@ -1,0 +1,59 @@
+{
+  "name": "dsh-skillmaket",
+  "version": "1.0.0",
+  "description": "技能市场：在 DSH 中浏览、搜索和安装 SkillPie 与 Skillhub 技能，并解锁、发布 SkillPie 技能",
+  "type": "module",
+  "license": "MIT",
+  "author": "unseentinwill-lab",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/unseentinwill-lab/dsh-skillmaket.git"
+  },
+  "homepage": "https://github.com/unseentinwill-lab/dsh-skillmaket#readme",
+  "bugs": {
+    "url": "https://github.com/unseentinwill-lab/dsh-skillmaket/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "skillpie",
+    "skillhub",
+    "skills"
+  ],
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/skillhub/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.jpg"
+  },
+  "files": [
+    "lib",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "icon.jpg",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.13",
+    "dsh": ">=0.2.1-rc.3"
+  },
+  "dependencies": {
+    "yauzl": "^3.2.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-input-trigger",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
